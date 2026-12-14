@@ -1,3 +1,31 @@
+// Preloader
+(function () {
+    const pre = document.getElementById('preloader');
+    if (!pre) return;
+
+    document.body.classList.add('loading');
+
+    const MIN_TIME = 900;   // minimum display time (ms) so it doesn't flash
+    const MAX_TIME = 8000;  // safety: never block the page longer than 8s
+    const start = Date.now();
+    let done = false;
+
+    function hidePreloader() {
+        if (done) return;
+        done = true;
+        const wait = Math.max(0, MIN_TIME - (Date.now() - start));
+        setTimeout(() => {
+            pre.classList.add('hide');
+            document.body.classList.remove('loading');
+            setTimeout(() => pre.remove(), 700);
+        }, wait);
+    }
+
+    window.addEventListener('load', hidePreloader);
+    setTimeout(hidePreloader, MAX_TIME);
+})();
+
+
 document.addEventListener('DOMContentLoaded', function () {
     const container = document.getElementById('teamScrollContainer');
     const dotsContainer = document.getElementById('teamDots');
