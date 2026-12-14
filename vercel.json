@@ -1,0 +1,60 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/pages/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/who-we-are",
+      "destination": "/pages/who-we-are.html"
+    },
+    {
+      "source": "/team",
+      "destination": "/pages/team.html"
+    },
+    {
+      "source": "/core-values",
+      "destination": "/pages/core-values.html"
+    },
+    {
+      "source": "/key-focus-areas",
+      "destination": "/pages/key-focus-areas.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/pages/projects.html"
+    },
+    {
+      "source": "/project-details",
+      "destination": "/pages/project-details.html"
+    },
+    {
+      "source": "/sdgs",
+      "destination": "/pages/sdgs.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/pages/gallery.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/pages/contact.html"
+    },
+    {
+      "source": "/news",
+      "destination": "/pages/news.html"
+    },
+    {
+      "source": "/news-detail",
+      "destination": "/pages/news-detail.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/pages/admin.html"
+    }
+  ]
+}
