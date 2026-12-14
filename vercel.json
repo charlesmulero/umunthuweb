@@ -10,51 +10,51 @@
   "rewrites": [
     {
       "source": "/who-we-are",
-      "destination": "/pages/who-we-are.html"
+      "destination": "/pages/who-we-are"
     },
     {
       "source": "/team",
-      "destination": "/pages/team.html"
+      "destination": "/pages/team"
     },
     {
       "source": "/core-values",
-      "destination": "/pages/core-values.html"
+      "destination": "/pages/core-values"
     },
     {
       "source": "/key-focus-areas",
-      "destination": "/pages/key-focus-areas.html"
+      "destination": "/pages/key-focus-areas"
     },
     {
       "source": "/projects",
-      "destination": "/pages/projects.html"
+      "destination": "/pages/projects"
     },
     {
       "source": "/project-details",
-      "destination": "/pages/project-details.html"
+      "destination": "/pages/project-details"
     },
     {
       "source": "/sdgs",
-      "destination": "/pages/sdgs.html"
+      "destination": "/pages/sdgs"
     },
     {
       "source": "/gallery",
-      "destination": "/pages/gallery.html"
+      "destination": "/pages/gallery"
     },
     {
       "source": "/contact",
-      "destination": "/pages/contact.html"
+      "destination": "/pages/contact"
     },
     {
       "source": "/news",
-      "destination": "/pages/news.html"
+      "destination": "/pages/news"
     },
     {
       "source": "/news-detail",
-      "destination": "/pages/news-detail.html"
+      "destination": "/pages/news-detail"
     },
     {
       "source": "/admin",
-      "destination": "/pages/admin.html"
+      "destination": "/pages/admin"
     }
   ]
 }
