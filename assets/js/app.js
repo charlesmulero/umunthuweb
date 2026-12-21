@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function step() {
         if (!isPaused) {
             container.scrollLeft += scrollSpeed;
-            
+
             // If it reaches the end, seamlessly loop back to the start
             const maxScrollLeft = container.scrollWidth - container.clientWidth;
             if (container.scrollLeft >= maxScrollLeft - 1) {
@@ -117,8 +117,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Touch support for mobile devices (pauses on touch)
     container.addEventListener('touchstart', () => { isPaused = true; });
-    container.addEventListener('touchend', () => { 
-        setTimeout(() => { isPaused = false; }, 2500); 
+    container.addEventListener('touchend', () => {
+        setTimeout(() => { isPaused = false; }, 2500);
     });
 
     // Update dots on manual scroll
@@ -132,10 +132,9 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-
 document.addEventListener('DOMContentLoaded', function () {
     const scrollTopBtn = document.getElementById('scrollTopBtn');
-    
+
     if (scrollTopBtn) {
         // Show button after scrolling down 300px
         window.addEventListener('scroll', function () {
@@ -158,86 +157,57 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-
-
-//video
-
-// (function () {
-//         const wrapper = document.getElementById('storyVideoWrapper');
-//         const video   = document.getElementById('storyVideo');
-//         const cover   = document.getElementById('storyVideoCover');
-
-//         function playVideo() {
-//             wrapper.classList.add('is-playing');
-//             video.play();
-//         }
-
-//         cover.addEventListener('click', playVideo);
-//         cover.addEventListener('keydown', function (e) {
-//             if (e.key === 'Enter' || e.key === ' ') {
-//                 e.preventDefault();
-//                 playVideo();
-//             }
-//         });
-
-//         // Bring the cover back when the video ends
-//         video.addEventListener('ended', function () {
-//             wrapper.classList.remove('is-playing');
-//             video.currentTime = 0;
-//         });
-//     })();
-
+// Video Modal (YouTube iframe)
 document.addEventListener('DOMContentLoaded', function () {
-    const trigger = document.getElementById('storyVideoTrigger');
+    const triggers = document.querySelectorAll('.js-story-trigger, #storyVideoTrigger');
     const navTrigger = document.getElementById('navOurStoryLink');
     const modal = document.getElementById('storyVideoModal');
-    const video = document.getElementById('storyModalVideo');
-    
-    if (!modal || !video) return;
-    
+    const iframe = document.getElementById('storyModalVideo');
+
+    if (!modal || !iframe) return;
+
     const closers = modal.querySelectorAll('[data-close-modal]');
 
     function openModal(e) {
         if (e) e.preventDefault();
-        
+
+        if (iframe.dataset.src) {
+            iframe.src = iframe.dataset.src;
+        }
+
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('story-modal-open');
-        
-        // Play the video
-        const playPromise = video.play();
-        if (playPromise && playPromise.catch) {
-            playPromise.catch(function (err) {
-                console.log('Autoplay blocked:', err);
-            });
-        }
-        
+
         // Focus the close button for accessibility
         const closeBtn = modal.querySelector('.story-modal-close');
         if (closeBtn) closeBtn.focus();
     }
 
     function closeModal() {
-        video.pause();
-        video.currentTime = 0;
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('story-modal-open');
-        
-        // NOTE: trigger.focus() was removed here to prevent the browser 
-        // from automatically scrolling down to the section upon closing.
+
+        // Stop YouTube playback immediately
+        iframe.src = '';
+
+        // NOTE: trigger.focus() is intentionally omitted to avoid
+        // automatically scrolling back to the section on close.
     }
 
-    // 1. Trigger from Section Cover Box
-    if (trigger) {
-        trigger.addEventListener('click', openModal);
-        trigger.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openModal();
-            }
-        });
-    }
+    // 1. Trigger from left button & right cover media
+    triggers.forEach(function (el) {
+        el.addEventListener('click', openModal);
+        if (el.getAttribute('role') === 'button') {
+            el.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openModal(e);
+                }
+            });
+        }
+    });
 
     // 2. Trigger from Navbar Dropdown Link
     if (navTrigger) {
@@ -248,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const navbarCollapse = document.getElementById('navbarNav');
             if (navbarCollapse && navbarCollapse.classList.contains('show')) {
                 const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
-                if (bsCollapse) {
+                if (bsCollapse && typeof bsCollapse.hide === 'function') {
                     bsCollapse.hide();
                 } else {
                     navbarCollapse.classList.remove('show');
@@ -271,6 +241,3 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
-
-
-
