@@ -343,7 +343,6 @@
 </div>
 
 
-
 <!-- NEWS & EVENTS SECTION -->
 <section class="news" id="latest-news">
     <div class="container">
@@ -357,36 +356,47 @@
             </div>
         </div>
 
-        <!-- 3 Cards Grid -->
-        <div class="row g-4 mt-1 justify-content-center">
+        <!-- Editorial Grid: Featured Upcoming Event + Stacked Side Cards + 3-Col Row -->
+        <div class="news-bento mt-1">
 
-            <!-- Card 1: News -->
-            <div class="col-12 col-md-4 d-flex justify-content-center">
-                <article class="news-card">
+            <!-- Featured Card (Large Left): Upcoming Event -->
+            <article class="news-card news-card--featured news-card-event" id="upcoming-events">
+                <a href="./pages/news-detail.html?id=3" class="news-card-link">
+                    <img class="news-card-img" src="./assets/images/NewsandEvents/DSC07167.jpg" alt="Leadership training workshop" loading="lazy">
+                    <div class="news-card-body">
+                        <span class="news-tag news-tag--event">Upcoming Event</span>
+                        <div class="news-card-content">
+                            <h3 class="news-card-title">Youth leadership workshop</h3>
+                            <p class="news-card-text">A hands-on training on leadership, civic participation and community projects.</p>
+                            <span class="news-meta"><i class='bx bx-map'></i> Lilongwe, Malawi</span>
+                            <span class="news-more">Learn more</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- Stacked Right Column: 2 Compact Cards -->
+            <div class="news-bento-side">
+                <article class="news-card news-card--compact">
                     <a href="./pages/news-detail.html?id=1" class="news-card-link">
                         <img class="news-card-img" src="./assets/images/NewsandEvents/DSC07074.jpg" alt="Youth leaders at a community dialogue" loading="lazy">
                         <div class="news-card-body">
                             <span class="news-tag">News</span>
                             <div class="news-card-content">
                                 <h3 class="news-card-title">Youth leaders convene for a community peace dialogue</h3>
-                                <p class="news-card-text">Young people and local leaders came together to discuss peace and cooperation in their communities.</p>
                                 <span class="news-more">Read more</span>
                             </div>
                         </div>
                     </a>
                 </article>
-            </div>
 
-            <!-- Card 2: News -->
-            <div class="col-12 col-md-4 d-flex justify-content-center">
-                <article class="news-card">
+                <article class="news-card news-card--compact">
                     <a href="./pages/news-detail.html?id=2" class="news-card-link">
                         <img class="news-card-img" src="./assets/images/NewsandEvents/DSC07107.jpg" alt="Tree planting by youth volunteers" loading="lazy">
                         <div class="news-card-body">
                             <span class="news-tag">News</span>
                             <div class="news-card-content">
                                 <h3 class="news-card-title">Tree planting drive supports local climate action</h3>
-                                <p class="news-card-text">Volunteers planted trees together with the Department of Climate Change to restore local land.</p>
                                 <span class="news-more">Read more</span>
                             </div>
                         </div>
@@ -394,17 +404,43 @@
                 </article>
             </div>
 
-            <!-- Card 3: Event -->
-            <div class="col-12 col-md-4 d-flex justify-content-center" id="upcoming-events">
-                <article class="news-card news-card-event">
-                    <a href="./pages/news-detail.html?id=3" class="news-card-link">
-                        <img class="news-card-img" src="./assets/images/NewsandEvents/DSC07167.jpg" alt="Leadership training workshop" loading="lazy">
+            <!-- Bottom Row: 3 Equal Cards -->
+            <div class="news-bento-row">
+                <article class="news-card news-card--compact">
+                    <a href="./pages/news-detail.html?id=4" class="news-card-link">
+                        <img class="news-card-img" src="./assets/images/NewsandEvents/DSC07074.jpg" alt="Community legal clinic outreach" loading="lazy">
                         <div class="news-card-body">
                             <span class="news-tag">Event</span>
                             <div class="news-card-content">
-                                <h3 class="news-card-title">Youth leadership workshop</h3>
-                                <p class="news-card-text">A hands-on training on leadership, civic participation and community projects.</p>
-                                <span class="news-meta"><i class='bx bx-map'></i> Lilongwe, Malawi</span>
+                                <h3 class="news-card-title">Community legal clinic outreach</h3>
+                                <span class="news-meta"><i class='bx bx-map'></i> Mzuzu, Malawi</span>
+                                <span class="news-more">Learn more</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="news-card news-card--compact">
+                    <a href="./pages/news-detail.html?id=5" class="news-card-link">
+                        <img class="news-card-img" src="./assets/images/NewsandEvents/DSC07107.jpg" alt="Civic education radio broadcast" loading="lazy">
+                        <div class="news-card-body">
+                            <span class="news-tag">News</span>
+                            <div class="news-card-content">
+                                <h3 class="news-card-title">Civic education radio series expands reach</h3>
+                                <span class="news-more">Read more</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="news-card news-card--compact">
+                    <a href="./pages/news-detail.html?id=6" class="news-card-link">
+                        <img class="news-card-img" src="./assets/images/NewsandEvents/DSC07167.jpg" alt="Annual justice forum recap" loading="lazy">
+                        <div class="news-card-body">
+                            <span class="news-tag">Event</span>
+                            <div class="news-card-content">
+                                <h3 class="news-card-title">Annual community justice forum</h3>
+                                <span class="news-meta"><i class='bx bx-map'></i> Blantyre, Malawi</span>
                                 <span class="news-more">Learn more</span>
                             </div>
                         </div>
@@ -421,6 +457,8 @@
 
     </div>
 </section>
+
+
 <!-- PARTNERSHIPS SECTION -->
 <section class="about bg-white" id="partnerships">
     <div class="container">
