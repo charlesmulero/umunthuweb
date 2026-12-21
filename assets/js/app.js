@@ -156,65 +156,46 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-
-// Video Modal (YouTube iframe)
+// Video: Inline YouTube playback
 document.addEventListener('DOMContentLoaded', function () {
-    const triggers = document.querySelectorAll('.js-story-trigger, #storyVideoTrigger');
+    const coverTrigger = document.querySelector('.js-story-inline-trigger');
+    const inlinePlayer = document.querySelector('.story-inline-player');
+    const inlineIframe = document.getElementById('storyInlineIframe');
+    const inlineCloseBtn = document.getElementById('storyInlineCloseBtn');
     const navTrigger = document.getElementById('navOurStoryLink');
-    const modal = document.getElementById('storyVideoModal');
-    const iframe = document.getElementById('storyModalVideo');
 
-    if (!modal || !iframe) return;
+    if (!coverTrigger || !inlinePlayer || !inlineIframe) return;
 
-    const closers = modal.querySelectorAll('[data-close-modal]');
-
-    function openModal(e) {
-        if (e) e.preventDefault();
-
-        if (iframe.dataset.src) {
-            iframe.src = iframe.dataset.src;
+    function playInline() {
+        coverTrigger.hidden = true;
+        inlinePlayer.hidden = false;
+        if (inlineIframe.dataset.src) {
+            inlineIframe.src = inlineIframe.dataset.src;
         }
-
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('story-modal-open');
-
-        // Focus the close button for accessibility
-        const closeBtn = modal.querySelector('.story-modal-close');
-        if (closeBtn) closeBtn.focus();
     }
 
-    function closeModal() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('story-modal-open');
-
-        // Stop YouTube playback immediately
-        iframe.src = '';
-
-        // NOTE: trigger.focus() is intentionally omitted to avoid
-        // automatically scrolling back to the section on close.
+    function stopInline() {
+        inlineIframe.src = '';
+        inlinePlayer.hidden = true;
+        coverTrigger.hidden = false;
     }
 
-    // 1. Trigger from left button & right cover media
-    triggers.forEach(function (el) {
-        el.addEventListener('click', openModal);
-        if (el.getAttribute('role') === 'button') {
-            el.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openModal(e);
-                }
-            });
+    coverTrigger.addEventListener('click', playInline);
+    coverTrigger.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            playInline();
         }
     });
 
-    // 2. Trigger from Navbar Dropdown Link
+    if (inlineCloseBtn) {
+        inlineCloseBtn.addEventListener('click', stopInline);
+    }
+
     if (navTrigger) {
         navTrigger.addEventListener('click', function (e) {
             e.preventDefault();
 
-            // Close Bootstrap mobile navbar dropdown if it's open
             const navbarCollapse = document.getElementById('navbarNav');
             if (navbarCollapse && navbarCollapse.classList.contains('show')) {
                 const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
@@ -225,19 +206,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
 
-            openModal(e);
+            const section = document.getElementById('our-story');
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+            playInline();
         });
     }
-
-    // 3. Close modal on button / backdrop click
-    closers.forEach(function (el) {
-        el.addEventListener('click', closeModal);
-    });
-
-    // 4. Close modal on ESC key
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-            closeModal();
-        }
-    });
 });

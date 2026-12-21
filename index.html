@@ -259,88 +259,54 @@
     </div>
 </section>
 
-<!-- OUR STORY SECTION (SPLIT COMPACT) -->
+
+<!-- OUR STORY SECTION (SPLIT COMPACT + INLINE PLAYER) -->
 <section class="our-story bg-3" id="our-story">
     <div class="container">
-        <div class="story-split">
+        <div class="story-split" id="storySplitBox">
 
-            <!-- Left: Title, subtext & play trigger -->
+            <!-- Left: Title & subtext -->
             <div class="story-split-content">
                 <h2 class="story-split-title">Our <span class="color-hover">Story</span></h2>
                 <div class="story-split-divider"></div>
                 <p class="story-split-subtitle">Click to watch what we represent</p>
+            </div>
 
-                <!-- <button type="button"
-                        class="story-split-btn js-story-trigger"
-                        id="storyVideoTrigger"
-                        aria-haspopup="dialog"
-                        aria-controls="storyVideoModal"
-                        aria-label="Play Our Story video">
-                    <span class="story-split-play-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <!-- Right: Photo trigger -> swaps into inline YouTube player -->
+            <div class="story-split-media" id="storyInlineHost">
+                <div class="story-split-cover js-story-inline-trigger"
+                     style="background-image: url('./assets/video/DSC08965.jpg');"
+                     role="button"
+                     tabindex="0"
+                     aria-label="Play Our Story video on page">
+                    <span class="story-media-play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
                             <path d="M8 5v14l11-7z"/>
                         </svg>
                     </span>
-                    <span>Play Video</span>
-                </button> -->
-            </div>
+                </div>
 
-            <!-- Right: Photo with centered play trigger -->
-            <div class="story-split-media js-story-trigger"
-                 style="background-image: url('./assets/video/DSC08965.jpg');"
-                 role="button"
-                 tabindex="0"
-                 aria-haspopup="dialog"
-                 aria-controls="storyVideoModal"
-                 aria-label="Play Our Story video">
-                <span class="story-media-play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </span>
+                <div class="story-inline-player" hidden>
+                    <iframe id="storyInlineIframe"
+                            data-src="https://www.youtube.com/embed/OeSU_u9fF8k?autoplay=1&rel=0"
+                            title="Our Story Video"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                    </iframe>
+
+                    <button type="button"
+                            class="story-inline-close"
+                            id="storyInlineCloseBtn"
+                            aria-label="Close video">
+                        Close
+                    </button>
+                </div>
             </div>
 
         </div>
     </div>
 </section>
 
-<!-- VIDEO MODAL (POLISHED) -->
-<div class="story-modal" id="storyVideoModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle" aria-hidden="true">
-    <div class="story-modal-backdrop" data-close-modal></div>
-
-    <div class="story-modal-dialog">
-        <div class="story-modal-surface">
-            <div class="story-modal-header">
-                <div class="story-modal-meta">
-                    <span class="story-modal-badge">Our Story</span>
-                    <h3 class="story-modal-title" id="storyModalTitle">Voices That Matter — Community Justice Voice</h3>
-                </div>
-
-                <button type="button" class="story-modal-close" aria-label="Close video" data-close-modal>
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-                        <path d="M6 6l12 12M18 6L6 18"/>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="story-modal-video-box">
-                <iframe id="storyModalVideo"
-                        data-src="https://www.youtube.com/embed/OeSU_u9fF8k?autoplay=1&rel=0"
-                        title="Our Story Video"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                </iframe>
-            </div>
-
-            <div class="story-modal-footer">
-                <span>Click to watch what we represent</span>
-                <a href="https://youtu.be/OeSU_u9fF8k" target="_blank" rel="noopener noreferrer" class="story-modal-ext">
-                    Watch on YouTube
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
 
 
 <!-- NEWS & EVENTS SECTION -->
