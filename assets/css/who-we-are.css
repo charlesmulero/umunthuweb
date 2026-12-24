@@ -1,260 +1,97 @@
 /* ==========================================================================
-   WHO WE ARE PAGE STYLES
+   WHO WE ARE PAGE
    ========================================================================== */
-
 .wwa-hero {
     position: relative;
+    overflow: hidden;
     padding: 120px 0 110px;
-    background-color: var(--color-primary-2);
-    /* Change this path to use a different image */
-    background-image: url('../images/hero/1.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    overflow: hidden; /* Fixes pseudo-element bounds */
+    background: var(--color-primary-2) url('../images/hero/1.jpg') center / cover no-repeat;
 }
 
-/* Dark blue overlay eliminating gaps */
 .wwa-hero::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: -2px; /* Stretches past lower boundary to prevent sub-pixel gaps */
-    background: linear-gradient(to right, rgba(1, 33, 69, 0.55) 0%, rgba(1, 33, 69, 0.25) 100%);
-    z-index: 1;
+    inset: 0 0 -2px; /* -2px prevents a gap at the bottom edge */
+    background: linear-gradient(to right, rgba(1, 33, 69, 0.55), rgba(1, 33, 69, 0.25));
 }
 
-.wwa-hero .container {
-    position: relative;
-    z-index: 2;
-}
+.wwa-hero .container { position: relative; z-index: 1; }
+.wwa-hero .about-title { font-size: clamp(36px, 5vw, 56px); text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.wwa-hero .about-divider { margin-bottom: 16px; }
 
-.wwa-hero .about-title {
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
+.wwa-breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; }
+.wwa-breadcrumb a { color: var(--color-secondary); }
+.wwa-breadcrumb a:hover { color: var(--color-white); text-decoration: underline; }
+.wwa-breadcrumb .separator { font-size: 15px; color: rgba(255, 255, 255, 0.4); }
+.wwa-breadcrumb .current { color: var(--color-white); }
 
-.wwa-hero .about-divider {
-    margin-bottom: 16px;
-}
+.wwa-section { padding: 80px 0; }
+.wwa-white { background: var(--color-white); }
 
-/* Hero Breadcrumbs */
-.wwa-breadcrumb {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.wwa-breadcrumb a {
-    font-size: 18px;
-    color: var(--color-secondary);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.wwa-breadcrumb a:hover {
-    color: var(--color-white);
-    text-decoration: underline;
-}
-
-.wwa-breadcrumb .separator {
-    color: rgba(255, 255, 255, 0.4);
-}
-
-.wwa-breadcrumb .current {
-    color: var(--color-white);
-    font-size: 18px;
-}
-
-.wwa-section {
-    padding: 80px 0;
-}
-
-.wwa-section .container {
-    max-width: 1140px;
-}
-
-/* Edge-to-Edge Full Section Rules */
-.wwa-section-full {
-    width: 100%;
-    padding-left: 0;
-    padding-right: 0;
-}
-
-/* Full Width Container & Prose Overrides */
-.wwa-section-full .container.wwa-prose.wwa-prose-full,
-.wwa-prose-full {
+.container.wwa-prose-full {
     max-width: 100% !important;
-    width: 100% !important;
     padding-left: clamp(24px, 6vw, 96px);
     padding-right: clamp(24px, 6vw, 96px);
 }
 
-.wwa-prose p {
+.wwa-prose p,
+.wwa-objectives-intro,
+.objective-body p {
     font-family: 'Inter', sans-serif;
-    font-size: 20px;
-    line-height: 1.75;
-    font-weight: 400;
-    color: var(--color-text-dark);
-    margin-bottom: 24px;
-}
-
-.wwa-prose p:last-child {
-    margin-bottom: 0;
-}
-
-.wwa-prose .wwa-lead {
-    font-weight: 400;
-}
-
-.wwa-prose .wwa-quote {
-    font-weight: 700;
-    font-style: italic;
-    color: var(--color-hover);
-}
-
-.wwa-light {
-    background: var(--color-bg-light);
-}
-
-.wwa-white {
-    background: var(--color-white);
-}
-
-/* On dark section */
-.wwa-dark .wwa-prose p {
-    color: var(--color-white);
-    font-weight: 300;
-}
-
-/* Objectives */
-.wwa-objectives-intro {
-    font-family: 'Inter', sans-serif;
-    font-size: 20px;
     line-height: 1.7;
     color: var(--color-text-dark);
-    max-width: 860px;
-    margin-bottom: 40px;
 }
 
+.wwa-prose p { margin-bottom: 24px; font-size: 20px; line-height: 1.75; }
+.wwa-prose p:last-child { margin-bottom: 0; }
+.wwa-dark .wwa-prose p { font-weight: 300; color: var(--color-white); }
+
+.wwa-objectives-intro { max-width: 860px; margin-bottom: 40px; font-size: 20px; }
+
 .objective-card {
-    height: 100%;
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    /* Left yellow accent border removed here */
-    border-radius: 8px;
-    padding: 28px 28px 28px 24px;
     display: flex;
     gap: 20px;
+    height: 100%;
+    padding: 28px 28px 28px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-white);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.objective-card:hover {
-    border-color: var(--color-hover);
-    box-shadow: 0 8px 20px rgba(1, 33, 69, 0.08);
-}
+.objective-card:hover { border-color: var(--color-hover); box-shadow: 0 8px 20px rgba(1, 33, 69, 0.08); }
 
 .objective-num {
+    display: flex;
     flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
     width: 44px;
     height: 44px;
     border-radius: 50%;
     background: var(--color-hover);
     color: var(--color-white);
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
     font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.objective-body p {
-    font-family: 'Inter', sans-serif;
-    font-size: 18px;
-    line-height: 1.7;
-    color: var(--color-text-dark);
-    margin-bottom: 0;
-}
-
-.objective-body p + p {
-    margin-top: 16px;
-}
-
-.objective-body .objective-title {
-    display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--color-primary);
-    margin-bottom: 8px;
-}
-
-.objective-body strong {
-    color: var(--color-primary);
     font-weight: 700;
 }
 
-.objective-card-wide {
-    background: var(--color-primary-2);
-    border-color: var(--color-primary-2);
-    /* Left accent border removed from wide card as well */
-}
+.objective-body p { margin-bottom: 0; font-size: 18px; }
+.objective-body p + p { margin-top: 16px; }
+.objective-body strong { font-weight: 700; color: var(--color-primary); }
+.objective-title { margin-bottom: 8px; font-size: 20px; font-weight: 700; line-height: 1.3; }
 
-.objective-card-wide:hover {
-    border-color: var(--color-hover);
-}
-
-.objective-card-wide .objective-num {
-    background: var(--color-secondary);
-    color: var(--color-primary);
-}
-
-.objective-card-wide .objective-body p {
-    color: var(--color-white);
-    font-weight: 300;
-}
-
-.objective-card-wide .objective-body .objective-title {
-    color: var(--color-white);
-}
+.objective-card-wide { border-color: var(--color-primary-2); background: var(--color-primary-2); }
+.objective-card-wide .objective-num { background: var(--color-secondary); color: var(--color-primary); }
+.objective-card-wide .objective-title { color: var(--color-white); }
+.objective-card-wide .objective-body p { font-weight: 300; color: var(--color-white); }
 
 @media (max-width: 767.98px) {
-    .wwa-hero {
-        padding: 80px 0 70px;
-    }
-
-    .wwa-section {
-        padding: 56px 0;
-    }
-
+    .wwa-hero { padding: 80px 0 70px; }
+    .wwa-section { padding: 56px 0; }
     .wwa-prose p,
-    .wwa-objectives-intro {
-        font-size: 16px;
-    }
-
-    .wwa-section-full .container.wwa-prose.wwa-prose-full,
-    .wwa-prose-full {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .objective-card {
-        flex-direction: column;
-        gap: 14px;
-        padding: 22px 20px;
-    }
-
-    .objective-body p {
-        font-size: 16px;
-    }
-
-    .objective-body .objective-title {
-        font-size: 18px;
-    }
+    .wwa-objectives-intro,
+    .objective-body p { font-size: 16px; }
+    .container.wwa-prose-full { padding-left: 20px; padding-right: 20px; }
+    .objective-card { flex-direction: column; gap: 14px; padding: 22px 20px; }
+    .objective-title { font-size: 18px; }
 }
