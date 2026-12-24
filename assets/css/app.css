@@ -688,6 +688,177 @@ a {
     }
 }
 
+/* ==========================================================================
+   9. UPCOMING EVENT POSTER SECTION (SPLIT)
+   ========================================================================== */
+.event-poster-section {
+    background-color: var(--color-white);
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.event-poster-section .container {
+    max-width: 1140px;
+}
+
+.event-poster-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 48px;
+    align-items: center;
+}
+
+/* Left: Poster */
+.event-poster-media {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: var(--color-bg-light);
+    box-shadow: 0 12px 32px rgba(1, 33, 69, 0.12);
+}
+
+.event-poster-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.event-poster-media:hover .event-poster-img {
+    transform: scale(1.03);
+}
+
+/* Right: Details */
+.event-poster-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.event-poster-badge {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    padding: 6px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+}
+
+.event-poster-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-primary);
+    margin: 0 0 12px;
+    line-height: 1.2;
+}
+
+.event-poster-divider {
+    width: 42px;
+    height: 4px;
+    background-color: var(--color-hover);
+    border-radius: 2px;
+    margin-bottom: 24px;
+}
+
+.event-poster-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.event-poster-meta li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.event-poster-meta i {
+    font-size: 19px;
+    color: var(--color-hover);
+}
+
+.event-poster-description {
+    font-family: 'Inter', sans-serif;
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--color-text-dark);
+    margin-bottom: 28px;
+}
+
+.event-poster-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.event-poster-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.event-poster-link i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.event-poster-link:hover {
+    color: var(--color-hover);
+}
+
+.event-poster-link:hover i {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .event-poster-split {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .event-poster-media {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .event-poster-section {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .event-poster-description {
+        font-size: 15.5px;
+    }
+}
+
 
 /* ==========================================================================
    7. NEWS & EVENTS SECTION
