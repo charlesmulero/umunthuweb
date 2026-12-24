@@ -259,31 +259,31 @@
     </div>
 </section> -->
 
-
-<!-- OUR STORY SECTION (SPLIT COMPACT + INLINE PLAYER) -->
+<!-- OUR STORY SECTION (CENTERED OVERLAY + INLINE PLAYER) -->
 <section class="our-story bg-3" id="our-story">
     <div class="container">
         <div class="story-split" id="storySplitBox">
 
-            <!-- Left: Title & subtext -->
-            <div class="story-split-content">
-                <h2 class="story-split-title">Our <span class="color-hover">Story</span></h2>
-                <div class="story-split-divider"></div>
-                <p class="story-split-subtitle">Click to watch what we represent</p>
-            </div>
-
-            <!-- Right: Photo trigger -> swaps into inline YouTube player -->
+            <!-- Centered video box filling the section height -->
             <div class="story-split-media" id="storyInlineHost">
                 <div class="story-split-cover js-story-inline-trigger"
                      style="background-image: url('./assets/video/DSC08965.jpg');"
                      role="button"
                      tabindex="0"
                      aria-label="Play Our Story video on page">
+
+                    
                     <span class="story-media-play" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
                             <path d="M8 5v14l11-7z"/>
                         </svg>
                     </span>
+                    <div class="story-overlay-content">
+                        <h2 class="story-split-title">Our Story<span class="color-hover"></span></h2>
+                        <!-- <div class="story-split-divider"></div>
+                        <p class="story-split-subtitle">Click to watch what we represent</p> -->
+                    </div>
+
                 </div>
 
                 <div class="story-inline-player" hidden>
@@ -306,7 +306,6 @@
         </div>
     </div>
 </section>
-
 
 
 <!-- NEWS & EVENTS SECTION -->
