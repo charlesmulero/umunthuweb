@@ -704,7 +704,7 @@ a {
 .event-poster-split {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 48px;
+    gap: 72px;
     align-items: center;
 }
 
