@@ -15,6 +15,7 @@
     --color-border: #E2E8F0;
 }
 
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -29,6 +30,7 @@ a { text-decoration: none; transition: all 0.3s ease; }
 .bg-1 { background: var(--color-primary); }
 .bg-2 { background: var(--color-primary-2); }
 .bg-3 { background: var(--color-white); }
+.bg-4 { background: var(--color-secondary); }
 .color-2 { color: var(--color-secondary); }
 .color-hover { color: var(--color-hover); }
 .text-italic { font-style: italic; }
