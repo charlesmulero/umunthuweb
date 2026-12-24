@@ -714,7 +714,7 @@ a {
     border-radius: 4px;
     overflow: hidden;
     background-color: var(--color-bg-light);
-    box-shadow: 0 12px 32px rgba(1, 33, 69, 0.12);
+    /* box-shadow: 0 12px 32px rgba(1, 33, 69, 0.12); */
 }
 
 .event-poster-img {
