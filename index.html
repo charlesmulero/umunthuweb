@@ -146,6 +146,7 @@
     </section>
 
     <!-- About, vision and mission -->
+    <!-- About -->
     <section class="about bg-1" id="about">
         <div class="container">
             <div class="row about-row">
@@ -158,14 +159,53 @@
                             <span>Read Full Story</span> <i class="bx bx-right-arrow-alt"></i>
                         </a>
                     </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our story video -->
+    <section class="our-story bg-2" id="our-story">
+        <div class="container">
+            <div class="story-card" id="storySplitBox">
+                <div class="story-card-media" id="storyInlineHost">
+
+                    <div class="story-card-cover js-story-inline-trigger" role="button" tabindex="0" aria-label="Play Our Story video on page">
+                        <img class="story-card-bg" src="./assets/images/thumbnails/landingpage thumbnail.png" alt="" aria-hidden="true">
+                        <div class="story-card-text">
+                            <!-- <span class="story-card-eyebrow">Our Story</span> -->
+                            <h2 class="story-card-title">Our Story</h2>
+                            <p class="story-card-subtitle">Click to watch</p>
+                        </div>
+                        <span class="story-card-play" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                    </div>
+
+                    <div class="story-card-player story-inline-player" hidden>
+                        <iframe id="storyInlineIframe" data-src="https://www.youtube.com/embed/OeSU_u9fF8k?autoplay=1&amp;rel=0" title="Our Story Video"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <button type="button" class="story-card-close" id="storyInlineCloseBtn" aria-label="Close video">Close</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision and mission -->
+    <section class="about bg-1 vision-mission-section" id="vision-mission">
+        <div class="container">
+            <div class="row about-row justify-content-center">
+                <div class="col-12 col-lg-10 about-content">
                     <div class="about-vm-grid">
                         <div class="vm-block" id="vision">
-                            <h3 class="about-title">Our <span class="color-2">Vision</span></h3>
+                            <h2 class="about-title">Our <span class="color-2">Vision</span></h2>
                             <div class="about-divider"></div>
                             <p class="vision">A peaceful, inclusive, and thriving society.</p>
                         </div>
                         <div class="vm-block" id="mission">
-                            <h3 class="about-title">Our <span class="color-2">Mission</span></h3>
+                            <h2 class="about-title">Our <span class="color-2">Mission</span></h2>
                             <div class="about-divider"></div>
                             <p class="mission">Uniting communities for peace, cohesion, and development.</p>
                         </div>
@@ -175,61 +215,31 @@
         </div>
     </section>
 
-    
-<!-- Our story video -->
-<section class="our-story bg-4" id="our-story">
+
+    <!-- Upcoming event -->
+<section class="event-poster-section" id="upcoming-event-poster">
     <div class="container">
-        <div class="story-card" id="storySplitBox">
-            <div class="story-card-media" id="storyInlineHost">
-
-                <div class="story-card-cover js-story-inline-trigger" role="button" tabindex="0" aria-label="Play Our Story video on page">
-                    <img class="story-card-bg" src="./assets/images/thumbnails/landingpage thumbnail.png" alt="" aria-hidden="true">
-                    <div class="story-card-text">
-                        <!-- <span class="story-card-eyebrow">Our Story</span> -->
-                        <h2 class="story-card-title">Our Story</h2>
-                        <p class="story-card-subtitle">Click to watch</p>
-                    </div>
-                    <span class="story-card-play" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    </span>
+        <div class="event-poster-split">
+            <div class="event-poster-media">
+                <img src="./assets/images/upcoming events/AFRICA-DAY-FESTIVAL-FLYER.jpg" alt="Africa Day Festival 2027 poster" class="event-poster-img" loading="lazy">
+            </div>
+            <div class="event-poster-content">
+                <span class="event-poster-badge">Upcoming Event</span>
+                <h2 class="event-poster-title">Africa Day Festival <span class="color-hover">2027</span></h2>
+                <div class="event-poster-divider"></div>
+                <ul class="event-poster-meta">
+                    <li><i class="bx bx-calendar"></i> <span>25 – 29 May 2027</span></li>
+                    <li><i class="bx bx-map"></i> <span>Mzuzu Upper Stadium</span></li>
+                </ul>
+                <p class="event-poster-description">Join us for the Africa Day Festival 2027, a vibrant celebration of African identity, culture, and heritage. It brings together artists, young people, cultural groups, and communities to celebrate our shared African heritage through music, traditional dance, poetry, fashion, cultural exhibitions, food, innovation, and entertainment.</p>
+                <p class="event-poster-description">Together, let us celebrate our diversity, strengthen our unity, and inspire a shared future for Africa! Culture. Creativity. Unity. Development.</p>
+                <div class="event-poster-actions">
+                    <!-- <a href="./pages/news-detail.html?id=3" class="btn btn-brand">Register Now</a> -->
                 </div>
-
-                <div class="story-card-player story-inline-player" hidden>
-                    <iframe id="storyInlineIframe" data-src="https://www.youtube.com/embed/OeSU_u9fF8k?autoplay=1&amp;rel=0" title="Our Story Video"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                    <button type="button" class="story-card-close" id="storyInlineCloseBtn" aria-label="Close video">Close</button>
-                </div>
-
             </div>
         </div>
     </div>
 </section>
-
-
-    <!-- Upcoming event -->
-    <section class="event-poster-section" id="upcoming-event-poster">
-        <div class="container">
-            <div class="event-poster-split">
-                <div class="event-poster-media">
-                    <img src="./assets/images/upcoming events/AFRICA-DAY-FESTIVAL-FLYER.jpg" alt="Youth Leadership Workshop poster" class="event-poster-img" loading="lazy">
-                </div>
-                <div class="event-poster-content">
-                    <span class="event-poster-badge">Upcoming Event</span>
-                    <h2 class="event-poster-title">Youth Leadership <span class="color-hover">Workshop</span></h2>
-                    <div class="event-poster-divider"></div>
-                    <ul class="event-poster-meta">
-                        <li><i class="bx bx-calendar"></i> <span>15 February 2027</span></li>
-                        <li><i class="bx bx-time-five"></i> <span>09:00 AM – 03:30 PM</span></li>
-                        <li><i class="bx bx-map"></i> <span>Lilongwe, Malawi</span></li>
-                    </ul>
-                    <p class="event-poster-description">Join young changemakers for a hands-on workshop on peacebuilding, civic participation, and community-led project design. Registration is open to all youth leaders and partners.</p>
-                    <div class="event-poster-actions">
-                        <a href="./pages/news-detail.html?id=3" class="btn btn-brand">Register Now</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- News and events -->
     <section class="news" id="latest-news">

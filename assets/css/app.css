@@ -288,7 +288,7 @@ a { text-decoration: none; transition: all 0.3s ease; }
 }
 
 /* ==========================================================================
-   7. ABOUT, VISION AND MISSION
+7. ABOUT & VISION / MISSION
    ========================================================================== */
 .about { padding-top: 100px; padding-bottom: 100px; }
 .about-content { width: 100%; }
@@ -325,12 +325,17 @@ a { text-decoration: none; transition: all 0.3s ease; }
 .about-read-more-inline:hover { color: var(--color-white); }
 .about-read-more-inline:hover i { transform: translateX(4px); }
 
+.vision-mission-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+}
+
 .about-vm-grid {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 44px;
-    margin-top: 56px;
+    margin-top: 0;
     text-align: center;
 }
 
@@ -342,9 +347,11 @@ a { text-decoration: none; transition: all 0.3s ease; }
 .about-vm-grid p.mission { margin-bottom: 0; font-size: 22px; }
 
 @media (max-width: 767.98px) {
+    .about { padding-top: 72px; padding-bottom: 72px; }
+    .vision-mission-section { padding-top: 64px; padding-bottom: 64px; }
     .about-row p { font-size: 16px; }
     .about-read-more-inline { font-size: 12px; }
-    .about-vm-grid { gap: 32px; margin-top: 40px; }
+    .about-vm-grid { gap: 32px; }
     .vm-block .about-title { font-size: 22px; }
     .about-vm-grid p.vision,
     .about-vm-grid p.mission { font-size: 16px; }
