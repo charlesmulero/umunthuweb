@@ -214,3 +214,64 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+
+
+
+(() => {
+    // 1. Modal video (who-we-are.html & subpages)
+    const storyModal = document.getElementById('storyVideoModal');
+    const storyModalIframe = document.getElementById('storyModalIframe');
+
+    if (storyModal && storyModalIframe) {
+        storyModal.addEventListener('show.bs.modal', () => {
+            const src = storyModalIframe.dataset.src;
+            if (src) storyModalIframe.src = src;
+        });
+
+        storyModal.addEventListener('hidden.bs.modal', () => {
+            storyModalIframe.src = '';
+        });
+    }
+
+    // 2. Inline story card (index.html)
+    const cover = document.querySelector('.story-card-cover');
+    const player = document.querySelector('.story-card-player');
+    const inlineIframe = document.getElementById('storyInlineIframe');
+    const closeBtn = document.getElementById('storyInlineCloseBtn');
+    const navStoryLink = document.getElementById('navOurStoryLink');
+
+    const openInlineStory = () => {
+        if (!cover || !player || !inlineIframe) return;
+        cover.hidden = true;
+        player.hidden = false;
+        const src = inlineIframe.dataset.src;
+        if (src && inlineIframe.src !== src) inlineIframe.src = src;
+    };
+
+    const closeInlineStory = () => {
+        if (!cover || !player || !inlineIframe) return;
+        inlineIframe.src = '';
+        player.hidden = true;
+        cover.hidden = false;
+    };
+
+    document.querySelectorAll('.js-story-inline-trigger').forEach((el) => {
+        el.addEventListener('click', openInlineStory);
+        el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openInlineStory();
+            }
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeInlineStory);
+
+    if (navStoryLink) {
+        navStoryLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('our-story')?.scrollIntoView({ behavior: 'smooth' });
+            openInlineStory();
+        });
+    }
+})();
