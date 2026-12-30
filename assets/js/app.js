@@ -275,3 +275,59 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 })();
+
+
+/* CONTACT MODAL (add to the end of app.js) */
+document.addEventListener('DOMContentLoaded', function () {
+    var modalEl = document.getElementById('contactModal');
+    var form = document.getElementById('contactForm');
+    var status = document.getElementById('contactStatus');
+    if (!modalEl || !form) return;
+
+    var TO = 'info@umunthulead.org';
+
+    // Close the mobile menu when the modal opens, and focus the first field
+    modalEl.addEventListener('show.bs.modal', function () {
+        var nav = document.getElementById('navbarNav');
+        if (nav && nav.classList.contains('show')) {
+            var inst = bootstrap.Collapse.getInstance(nav);
+            if (inst) inst.hide();
+        }
+    });
+    modalEl.addEventListener('shown.bs.modal', function () {
+        var first = document.getElementById('contactName');
+        if (first) first.focus();
+    });
+    modalEl.addEventListener('hidden.bs.modal', function () {
+        form.reset();
+        form.classList.remove('was-validated');
+        status.textContent = '';
+        status.classList.remove('is-error');
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.classList.remove('is-error');
+
+        if (!form.checkValidity()) {
+            form.classList.add('was-validated');
+            status.textContent = 'Please complete the highlighted fields.';
+            status.classList.add('is-error');
+            return;
+        }
+
+        var name = form.elements.name.value.trim();
+        var email = form.elements.email.value.trim();
+        var message = form.elements.message.value.trim();
+
+        var subject = 'Website message from ' + name;
+        var body = message + '\n\n' + 'Name: ' + name + '\n' + 'Email: ' + email;
+
+        // Opens the visitor's own email app with the message filled in
+        window.location.href = 'mailto:' + TO +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(body);
+
+        status.textContent = 'Opening your email app. Press send there to deliver your message.';
+    });
+});
