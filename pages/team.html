@@ -64,7 +64,7 @@
                         <li><a class="dropdown-item" href="../index.html#about">About Us</a></li>
                         <li><a class="dropdown-item" href="./who-we-are.html">Who We Are</a></li>
                         <li><a class="dropdown-item" href="./who-we-are.html#strategic-objectives">Our Strategic Objectives</a></li>
-                        <li><a class="dropdown-item" href="javascript:void(0)" id="navOurStoryLink">Watch Our Story</a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#storyVideoModal">Watch Our Story</a></li>
                         <li><a class="dropdown-item" href="./core-values.html">Core Values</a></li>
                     </ul>
                 </li>
@@ -248,18 +248,23 @@
     </div>
 </footer>
 
-<!-- VIDEO MODAL -->
-<div class="story-modal" id="storyVideoModal" role="dialog" aria-modal="true" aria-label="Our Story Video" aria-hidden="true">
-    <div class="story-modal-backdrop" data-close-modal></div>
-    <div class="story-modal-dialog">
-        <button type="button" class="story-modal-close" aria-label="Close video" data-close-modal>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-        <div class="story-modal-video-box">
-            <video id="storyModalVideo" controls playsinline preload="none" poster="../assets/video/DSC08965.jpg" controlslist="nodownload">
-                <source src="../assets/video/VOICES THAT MATTER   COMMUNITY JUSTICE VOICE.mp4">
-                Your browser does not support the video tag.
-            </video>
+<div class="modal fade story-modal" id="storyVideoModal" tabindex="-1" aria-labelledby="storyVideoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-dark border-0 overflow-hidden">
+            <div class="modal-header border-0 py-2 px-3 bg-1 text-white">
+                <h2 class="modal-title fs-6 fw-bold text-uppercase mb-0" id="storyVideoModalLabel">Our Story</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close video"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="ratio ratio-16x9">
+                    <iframe
+                        id="storyModalIframe"
+                        data-src="https://www.youtube.com/embed/OeSU_u9fF8k?autoplay=1&amp;rel=0"
+                        title="Our Story Video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
         </div>
     </div>
 </div>

@@ -992,14 +992,95 @@ body.loading { overflow: hidden; }
 .story-modal.is-open { display: flex; }
 .story-modal-backdrop { position: absolute; inset: 0; background: rgba(1, 33, 69, 0.88); }
 .story-modal-dialog { position: relative; width: 100%; max-width: 960px; }
+
+.story-modal .modal-content {
+    border-radius: 0px;
+    overflow: hidden;
+    background: var(--color-white);
+    color: var(--color-primary);
+    box-shadow: 0 24px 60px rgba(1, 33, 69, 0.45);
+}
+
+.story-modal .modal-header {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.story-modal .modal-title {
+    color: var(--color-primary);
+}
+
+.story-modal .modal-header .btn-close {
+    filter: none;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.story-modal .modal-header .btn-close:hover,
+.story-modal .modal-header .btn-close:focus-visible {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
 .story-modal-video-box { aspect-ratio: 16 / 9; background: #000; }
-.story-modal-video-box video { display: block; width: 100%; height: 100%; }
-.story-modal-close { position: absolute; right: 0; bottom: calc(100% + 8px); display: flex; padding: 8px; border: 0; border-radius: 50%; background: var(--color-white); color: var(--color-primary); }
+.story-modal-video-box video,
+.story-modal-video-box iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.story-modal-close {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.story-modal-close:hover,
+.story-modal-close:focus-visible {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-primary);
+    transform: scale(1.06) rotate(90deg);
+}
+
 body.story-modal-open { overflow: hidden; }
 
+/* Remove click focus outline/ring on close buttons */
+.story-modal .btn-close:focus,
+.story-modal .btn-close:active,
+.story-modal-close:focus,
+.story-modal-close:active,
+.story-card-close:focus,
+.story-card-close:active {
+    outline: none;
+    box-shadow: none;
+}
 
+/* Optional: keep a subtle ring only for keyboard Tab navigation */
+.story-modal .btn-close:focus-visible,
+.story-modal-close:focus-visible,
+.story-card-close:focus-visible {
+    outline: 2px solid var(--color-hover);
+    outline-offset: 2px;
+    box-shadow: none;
+}
 
-
+/* Inline card close button tilt */
+.story-card-close {
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.story-card-close:hover,
+.story-card-close:focus-visible {
+    transform: scale(1.06) rotate(90deg);
+}
 /* Active navbar & dropdown link states */
 .main-nav .nav-link.active,
 .main-nav .nav-link.show,
