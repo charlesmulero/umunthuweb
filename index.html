@@ -175,28 +175,35 @@
         </div>
     </section>
 
-    <!-- Our story video -->
-    <section class="our-story bg-4" id="our-story">
-        <div class="container">
-            <div class="story-split" id="storySplitBox">
-                <div class="story-split-media" id="storyInlineHost">
-                    <div class="story-split-cover js-story-inline-trigger" style="background-image: url('./assets/video/DSC08965.jpg');" role="button" tabindex="0" aria-label="Play Our Story video on page">
-                        <span class="story-media-play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        </span>
-                        <div class="story-overlay-content">
-                            <p class="story-split-subtitle">Click to watch our story</p>
-                        </div>
+    
+   <!-- Our story video -->
+<section class="our-story bg-4" id="our-story">
+    <div class="container">
+        <div class="story-card" id="storySplitBox">
+            <div class="story-card-media" id="storyInlineHost">
+
+                <div class="story-card-cover js-story-inline-trigger" style="background-image: url('./assets/video/DSC08965.jpg');" role="button" tabindex="0" aria-label="Play Our Story video on page">
+                    <div class="story-card-text">
+                        <!-- <span class="story-card-eyebrow">Our Story</span> -->
+                        <h2 class="story-card-title">Our Story</h2>
+                        <p class="story-card-subtitle">Click to watch</p>
                     </div>
-                    <div class="story-inline-player" hidden>
-                        <iframe id="storyInlineIframe" data-src="https://www.youtube.com/embed/OeSU_u9fF8k?autoplay=1&amp;rel=0" title="Our Story Video"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                        <button type="button" class="story-inline-close" id="storyInlineCloseBtn" aria-label="Close video">Close</button>
-                    </div>
+                    <span class="story-card-play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
                 </div>
+
+                <div class="story-card-player story-inline-player" hidden>
+                    <iframe id="storyInlineIframe" data-src="https://www.youtube.com/embed/OeSU_u9fF8k?autoplay=1&amp;rel=0" title="Our Story Video"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <button type="button" class="story-card-close" id="storyInlineCloseBtn" aria-label="Close video">Close</button>
+                </div>
+
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
 
     <!-- Upcoming event -->
     <section class="event-poster-section" id="upcoming-event-poster">
