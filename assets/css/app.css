@@ -293,8 +293,30 @@ a { text-decoration: none; transition: all 0.3s ease; }
 .about { padding-top: 100px; padding-bottom: 100px; }
 .about-content { width: 100%; }
 
-#about { display: flex; align-items: center; min-height: 384px; }
-#about .container { width: 100%; }
+#about {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 384px;
+    overflow: hidden;
+    isolation: isolate; /* keeps the background layer behind the text */
+}
+
+#about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('../images/backgrounds/Face\ of\ Justice.jpg') center / cover no-repeat; /* swap with your chosen image */
+    opacity: 0.12; /* adjust between 0.08 and 0.22 for visibility */
+    pointer-events: none;
+}
+
+#about .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
 
 .about-row p {
     margin-bottom: 24px;
