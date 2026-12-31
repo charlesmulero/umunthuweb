@@ -101,49 +101,30 @@
 
 <main>
     <!-- Hero -->
-    <section class="hero-section" id="hero">
-        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-            </div>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <div class="hero-slide hero-slide-1">
-                        <div class="container hero-content">
-                            <p class="hero-subtitle">Welcome to Umunthu Lead</p>
-                            <h1 class="hero-title">Inspiring Community Building</h1>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <div class="hero-slide hero-slide-2">
-                        <div class="container hero-content">
-                            <p class="hero-subtitle">Welcome to Umunthu Lead</p>
-                            <h2 class="hero-title">Strengthening Social Cohesion</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <div class="hero-slide hero-slide-3">
-                        <div class="container hero-content">
-                            <p class="hero-subtitle">Welcome to Umunthu Lead</p>
-                            <h2 class="hero-title">Advancing Community Development</h2>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
+    <!-- Replace the whole <section class="hero-section"> in index.html -->
+<section class="hero-section" id="hero" aria-label="Highlights">
+    <div class="hero-slide is-active">
+        <div class="hero-bg hero-bg-1"></div>
+        <div class="container hero-content">
+            <p class="hero-subtitle">Welcome to Umunthu Lead</p>
+            <h1 class="hero-title">Inspiring Community Building</h1>
         </div>
-    </section>
+    </div>
+    <div class="hero-slide" aria-hidden="true">
+        <div class="hero-bg hero-bg-2"></div>
+        <div class="container hero-content">
+            <p class="hero-subtitle">Welcome to Umunthu Lead</p>
+            <h2 class="hero-title">Strengthening Social Cohesion</h2>
+        </div>
+    </div>
+    <div class="hero-slide" aria-hidden="true">
+        <div class="hero-bg hero-bg-3"></div>
+        <div class="container hero-content">
+            <p class="hero-subtitle">Welcome to Umunthu Lead</p>
+            <h2 class="hero-title">Advancing Community Development</h2>
+        </div>
+    </div>
+</section>
 
     
     <!-- About -->
